@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FAQ Accordion with ARIA</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f8fb;
+      padding: 40px;
+    }
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+    }
+    details {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background: #fff;
+      margin-bottom: 10px;
+      padding: 10px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      list-style: none;
+    }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    .chev {
+      transition: transform 0.2s ease;
+    }
+    details[open] .chev {
+      transform: rotate(180deg);
+    }
+    .answer {
+      margin-top: 8px;
+      color: #333;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Frequently Asked Questions</h1>
+
+    <details>
+      <summary role="button" aria-expanded="false" aria-controls="ans1">
+        What payment methods do you accept?
+        <span class="chev">▼</span>
+      </summary>
+      <div id="ans1" class="answer">We accept credit cards, debit cards, UPI, and net banking.</div>
+    </details>
+
+    <details>
+      <summary role="button" aria-expanded="false" aria-controls="ans2">
+        How long does shipping take?
+        <span class="chev">▼</span>
+      </summary>
+      <div id="ans2" class="answer">Domestic orders take 3–7 business days, while international orders may take 7–21 days.</div>
+    </details>
+
+    <details>
+      <summary role="button" aria-expanded="false" aria-controls="ans3">
+        Can I return or exchange my order?
+        <span class="chev">▼</span>
+      </summary>
+      <div id="ans3" class="answer">Yes, returns are accepted within 14 days if the item is unused and in original condition.</div>
+    </details>
+
+    <details>
+      <summary role="button" aria-expanded="false" aria-controls="ans4">
+        How do I track my order?
+        <span class="chev">▼</span>
+      </summary>
+      <div id="ans4" class="answer">You will receive a tracking link via email after your order is shipped.</div>
+    </details>
+
+    <details>
+      <summary role="button" aria-expanded="false" aria-controls="ans5">
+        Do you offer bulk discounts or B2B pricing?
+        <span class="chev">▼</span>
+      </summary>
+      <div id="ans5" class="answer">Yes, we offer discounts for bulk orders. Please contact sales for details.</div>
+    </details>
+
+  </div>
+</body>
+</html>
